@@ -13,9 +13,9 @@ mdc: true
 # seoMeta:
 #  ogImage: https://cover.sli.dev
 # lineNumbers: true
-favicon: '/common/img/60348.jpg'
+favicon: "/common/img/60348.jpg"
 author: Dr. Ruslee Sutthaweekul
-semester: 2/2025
+semester: 2/2026
 subject: 010153101 Digital & Micro. Fundamentals
 hideInToc: true
 # Digital Circuit and Logic Design
