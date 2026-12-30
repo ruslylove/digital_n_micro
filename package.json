@@ -6,7 +6,7 @@
     "build": "slidev build",
     "dev": "npm run copy-assets && slidev --open",
     "export": "slidev export",
-    "copy-assets": "cpx 'common/public/**/*' public"
+    "copy-assets": "cp -R common/public/. public/"
   },
   "dependencies": {
     "@slidev/cli": "^52.11.1",
