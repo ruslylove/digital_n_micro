@@ -65,15 +65,15 @@ The session is two hours long, so complete the following \emph{before} the sessi
     \centering
     \begin{tikzpicture}[x=1cm,y=1cm]
         \tikzset{seg/.style={fill=gray!30, draw=black, thin}}
-        \draw[seg] (0.25,2.1) rectangle (1.15,2.25); \node at (0.7,2.55) {a};
-        \draw[seg] (1.2,1.2)  rectangle (1.35,2.05); \node at (1.65,1.65) {b};
-        \draw[seg] (1.2,0.25) rectangle (1.35,1.1);  \node at (1.65,0.7) {c};
-        \draw[seg] (0.25,0)   rectangle (1.15,0.15); \node at (0.7,-0.3) {d};
-        \draw[seg] (0.05,0.25) rectangle (0.2,1.1);  \node at (-0.25,0.7) {e};
-        \draw[seg] (0.05,1.2) rectangle (0.2,2.05);  \node at (-0.25,1.65) {f};
-        \draw[seg] (0.25,1.05) rectangle (1.15,1.2); \node at (0.7,1.45) {g};
+        \draw[seg] (0.25,2.1) rectangle (1.15,2.25); \node at (0.7,2.55) {a\,(0)};
+        \draw[seg] (1.2,1.2)  rectangle (1.35,2.05); \node at (2.0,1.65) {b\,(1)};
+        \draw[seg] (1.2,0.25) rectangle (1.35,1.1);  \node at (2.0,0.7) {c\,(2)};
+        \draw[seg] (0.25,0)   rectangle (1.15,0.15); \node at (0.7,-0.3) {d\,(3)};
+        \draw[seg] (0.05,0.25) rectangle (0.2,1.1);  \node at (-0.6,0.7) {e\,(4)};
+        \draw[seg] (0.05,1.2) rectangle (0.2,2.05);  \node at (-0.6,1.65) {f\,(5)};
+        \draw[seg] (0.25,1.05) rectangle (1.15,1.2); \node at (0.7,1.45) {g\,(6)};
     \end{tikzpicture}
-    \caption{Segments of a seven-segment display. On the DE0-CV board, \texttt{HEX0[0]} drives segment $a$, \texttt{HEX0[1]} drives $b$, \ldots, \texttt{HEX0[6]} drives $g$.}
+    \caption{Segments of a seven-segment display, named $a$ to $g$ and numbered 0 to 6. On the DE0-CV board, \texttt{HEX0[0]} drives segment $a$, \texttt{HEX0[1]} drives $b$, \ldots, \texttt{HEX0[6]} drives $g$.}
     \label{fig:seg}
 \end{figure}
 
@@ -81,7 +81,7 @@ The session is two hours long, so complete the following \emph{before} the sessi
     \centering
     \begin{tabular}{|c|c|c|c|c|c|c|c|}
         \hline
-        \textbf{Digit} & $a$ & $b$ & $c$ & $d$ & $e$ & $f$ & $g$ \\
+        \textbf{Digit} & $a$ (0) & $b$ (1) & $c$ (2) & $d$ (3) & $e$ (4) & $f$ (5) & $g$ (6) \\
         \hline
         0 & 1 & 1 & 1 & 1 & 1 & 1 & 0 \\ \hline
         1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 \\ \hline
@@ -100,7 +100,7 @@ The session is two hours long, so complete the following \emph{before} the sessi
         E & & & & & & & \\ \hline
         F & & & & & & & \\ \hline
     \end{tabular}
-    \caption{Segment patterns (1 = segment ON).}
+    \caption{Segment patterns (1 = segment ON); the columns are the segments $a$ to $g$ (numbers 0 to 6) of Figure \ref{fig:seg}.}
     \label{tab:seg}
 \end{table}
 
@@ -117,8 +117,8 @@ ENTITY lab4_top IS
     PORT ( SW   : IN  STD_LOGIC_VECTOR(9 DOWNTO 0);
            KEY  : IN  STD_LOGIC_VECTOR(3 DOWNTO 0);
            LEDR : OUT STD_LOGIC_VECTOR(9 DOWNTO 0);
-           HEX0 : OUT STD_LOGIC_VECTOR(6 DOWNTO 0);
-           HEX1 : OUT STD_LOGIC_VECTOR(6 DOWNTO 0) );
+           HEX0 : OUT STD_LOGIC_VECTOR(0 TO 6);
+           HEX1 : OUT STD_LOGIC_VECTOR(0 TO 6) );
 END lab4_top;
 
 ARCHITECTURE structural OF lab4_top IS
@@ -171,7 +171,7 @@ END behavior;
 
 \section*{Part II: Binary-to-Seven-Segment Decoder (about 30 min)}
 
-The seven-segment decoder is used to display a 4-bit number on a HEX display. Its truth table (the entries of Table \ref{tab:seg}, but \textbf{inverted} because the displays are active-low) is written with a \texttt{WITH SELECT} statement. The segments are numbered \texttt{seg(0)} = $a$, \ldots, \texttt{seg(6)} = $g$, so the bit pattern is written as ``$gfedcba$''.
+The seven-segment decoder is used to display a 4-bit number on a HEX display. Its truth table (the entries of Table \ref{tab:seg}, but \textbf{inverted} because the displays are active-low) is written with a \texttt{WITH SELECT} statement. The segments $a, b, \ldots, g$ are numbered \texttt{seg(0)}, \ldots, \texttt{seg(6)}, and the vector is declared as \texttt{(0 TO 6)}, so the bit pattern is written from \texttt{seg(0)} on the left to \texttt{seg(6)} on the right, in the same order as the columns of Table \ref{tab:seg}.
 
 \begin{figure}[H]
     \centering
@@ -181,15 +181,15 @@ USE ieee.std_logic_1164.ALL;
 
 ENTITY hex7seg IS
     PORT ( hex : IN  STD_LOGIC_VECTOR(3 DOWNTO 0);
-           seg : OUT STD_LOGIC_VECTOR(6 DOWNTO 0) );   -- active low, seg(0)=a ... seg(6)=g
+           seg : OUT STD_LOGIC_VECTOR(0 TO 6) );   -- active low, seg(0)=a ... seg(6)=g
 END hex7seg;
 
 ARCHITECTURE behavior OF hex7seg IS
 BEGIN
     WITH hex SELECT
-        --          gfedcba
-        seg <= "1000000" WHEN "0000",   -- 0
-               "1111001" WHEN "0001",   -- 1
+        --          abcdefg
+        seg <= "0000001" WHEN "0000",   -- 0
+               "1001111" WHEN "0001",   -- 1
                -- TODO: complete the table for 2 ... F
                "1111111" WHEN OTHERS;   -- all segments off
 END behavior;
@@ -214,12 +214,13 @@ where $C_{out}$ is the carry-out of the first adder, and the final result is $S 
     \centering
     \begin{tikzpicture}[font=\small, node distance=1.2cm]
         \node[draw, minimum width=2.6cm, minimum height=1.4cm, align=center] (add1) at (0,0) {4-bit binary\\adder};
-        \node[draw, minimum width=2.6cm, minimum height=1.4cm, align=center] (add2) at (5.5,0) {4-bit binary\\adder};
-        \node[draw, minimum width=2.2cm, minimum height=1.0cm, align=center] (corr) at (2.75,-2.2) {correction\\logic $K$};
+        \node[draw, minimum width=2.6cm, minimum height=1.4cm, align=center] (add2) at (6,0) {4-bit binary\\adder};
+        \node[draw, minimum width=2.2cm, minimum height=1.0cm, align=center] (corr) at (3,-2.4) {correction\\logic $K$};
         \draw[->] (-3,0.4) node[left] {$A$} -- (add1.west |- 0,0.4);
         \draw[->] (-3,-0.4) node[left] {$B$} -- (add1.west |- 0,-0.4);
         \draw[->] (add1.east) -- node[above] {$Z$} (add2.west);
-        \draw[->] (add1.east) ++(0.6,0) |- (corr.west);
+        \fill (1.6,0) circle (1.5pt);
+        \draw[->] (1.6,0) |- (corr.west);
         \draw[->] (add1.north) ++(0.8,0) -- ++(0,0.5) node[above] {$C_{out}$} ;
         \draw[->] (corr.east) -| (add2.south) node[pos=0.25, above] {$0KK0$};
         \draw[->] (add2.east) -- ++(1.4,0) node[right] {$S$ (units)};

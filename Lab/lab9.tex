@@ -123,7 +123,7 @@ The specific rotation pattern you need to implement is detailed in Table \ref{ta
 
 A block diagram corresponding to this circuit is shown in Figure \ref{fig:rotate_small}.
 
-There are many ways to design the required circuit. One solution is to re-use the VHDL code designed in Laboratory Exercise 1, Part V. Using that code, the main change needed is to replace the two switches that were used to select the characters being rotated on the displays with a 2-bit counter that increments at one-second intervals. Note that the counter for this circuit must also use the 50-MHz clock signal.
+There are many ways to design the required circuit. One solution is to build on the multiplexers of Lab 5 and the seven-segment decoder of Lab 4: a 2-bit wide 4-to-1 multiplexer in front of a character decoder on each display, where the two select signals choose the character shown. Instead of switches, the main change needed is to drive these two select signals from a 2-bit counter that increments at one-second intervals. Note that the counter for this circuit must also use the 50-MHz clock signal.
 
 For reference, an example of a 2-bit wide 4-to-1 multiplexer is shown in Figure \ref{fig:mux_4to1}.
 
@@ -157,7 +157,7 @@ END Behavior;
     \label{fig:mux_4to1}
 \end{figure}
 
-For reference, an example of a decoder that outputs "d", "E", "0", and blank space is shown in Figure \ref{fig:decoder_de0}.
+For reference, an example of a decoder that outputs "d", "E", "0", and blank space is shown in Figure \ref{fig:decoder_de0}. It is named \texttt{char\_7seg} so that it does not clash with the 4-bit \texttt{hex7seg} of Lab 4, and its output vector uses the same \texttt{(0 TO 6)} order (segments $a$ to $g$).
 
 \begin{figure}[H]
     \centering
@@ -165,12 +165,12 @@ For reference, an example of a decoder that outputs "d", "E", "0", and blank spa
 LIBRARY ieee;
 USE ieee.std_logic_1164.all;
 
-ENTITY hex7seg IS
+ENTITY char_7seg IS
     PORT ( hex : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
            display : OUT STD_LOGIC_VECTOR(0 TO 6));
-END hex7seg;
+END char_7seg;
 
-ARCHITECTURE Behavior OF hex7seg IS
+ARCHITECTURE Behavior OF char_7seg IS
 BEGIN
     PROCESS ( hex )
     BEGIN

@@ -144,7 +144,7 @@ ENTITY ec1_top IS
            KEY       : IN  STD_LOGIC_VECTOR(3 DOWNTO 0);
            SW        : IN  STD_LOGIC_VECTOR(9 DOWNTO 0);
            LEDR      : OUT STD_LOGIC_VECTOR(9 DOWNTO 0);
-           HEX0, HEX1 : OUT STD_LOGIC_VECTOR(6 DOWNTO 0) );
+           HEX0, HEX1 : OUT STD_LOGIC_VECTOR(0 TO 6) );
 END ec1_top;
 
 ARCHITECTURE structural OF ec1_top IS
