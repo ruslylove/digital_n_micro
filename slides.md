@@ -14,7 +14,7 @@ mdc: true
 #  ogImage: https://cover.sli.dev
 # lineNumbers: true
 favicon: "/common/img/60348.jpg"
-author: Dr. Ruslee Sutthaweekul
+author: Ruslee Sutthaweekul, PhD
 semester: 2/2026
 subject: 010153101 Digital & Micro. Fundamentals
 hideInToc: true
