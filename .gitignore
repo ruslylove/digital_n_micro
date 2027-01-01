@@ -17,3 +17,6 @@ components.d.ts
 _minted/
 *.bbl
 *.blg
+
+# Quiz files contain answer keys; keep them out of the public repo
+quiz/
