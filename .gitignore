@@ -20,3 +20,7 @@ _minted/
 
 # Quiz files contain answer keys; keep them out of the public repo
 quiz/
+
+# copied from the common submodule (npm run copy-assets)
+public/figures/
+public/photos/

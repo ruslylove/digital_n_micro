@@ -21,7 +21,7 @@ routeAlias: summary_lectures_1_5
 
 
 
-<img src="/lect_1_analog_vs_digital.svg" class="rounded-lg bg-white p-4 h-80 mx-auto" alt="Analog vs Digital Waveforms">
+<img src="/figures/lec01/l01_analog_vs_digital.svg" class="rounded-lg bg-white p-4 h-80 mx-auto" alt="Analog vs Digital Waveforms">
 <p class="text-xs text-center">Binary '1' and '0' represent high and low voltage states.</p>
 
 ---
@@ -32,7 +32,7 @@ routeAlias: summary_lectures_1_5
 - **Evolution:** Relays $\rightarrow$ Vacuum Tubes $\rightarrow$ Transistors (1947) $\rightarrow$ Integrated Circuits (1958).
 - **Moore's Law:** Transistor density on a chip doubles approximately every 18-24 months.
 
-<img src="/lect_1_Moore_s_Law_Transistor_Count_1970-2020.png" class="h-80 mx-auto" alt="Moore's Law Graph">
+<img src="/photos/lec01/l01_moore_s_law_transistor_count_1970_2020.png" class="h-80 mx-auto" alt="Moore's Law Graph">
 <p class="text-xs text-center">Price of a transistor is now less than a grain of rice.</p>
 
 ---
@@ -52,15 +52,15 @@ layout: two-cols
 
 <div class="grid grid-cols-2 gap-2 text-center text-xs">
   <div>
-    <img src="/lect_2_and_symbol.svg" class="bg-white p-2 h-40 mx-auto"/>
+    <img src="/figures/lec02/l02_and_symbol.svg" class="bg-white p-2 h-40 mx-auto"/>
     <p>AND Gate</p>
   </div>
   <div>
-    <img src="/lect_2_or_symbol.svg" class="bg-white p-2 h-40 mx-auto"/>
+    <img src="/figures/lec02/l02_or_symbol.svg" class="bg-white p-2 h-40 mx-auto"/>
     <p>OR Gate</p>
   </div>
   <div>
-    <img src="/lect_2_not_symbol.svg" class="bg-white p-2 h-30 mx-auto"/>
+    <img src="/figures/lec02/l02_not_symbol.svg" class="bg-white p-2 h-30 mx-auto"/>
     <p>NOT Gate</p>
   </div>
 </div>
@@ -74,7 +74,7 @@ layout: two-cols
 - **Adjacency:** Uses Gray Code; adjacent squares differ by only one bit.
 
 <div class="grid grid-cols-2 gap-8 mt-4">
-  <img src="/lect_3_kmap_3var_structure.svg" class="bg-white p-2 h-60 mx-auto rounded-lg"/>
+  <img src="/figures/lec03/l03_kmap_3var_structure.svg" class="bg-white p-2 h-60 mx-auto rounded-lg"/>
   <ul class="text-base">
     <li>Groups must be powers of 2 (1, 2, 4, 8...).</li>
     <li>Make groups as large as possible.</li>
@@ -96,9 +96,9 @@ layout: two-cols
 :: right ::
 
 <div class="text-sm">
-  <img src="/lect_3_two_level_sop_nand.svg" class="bg-white p-2 h-48 mx-auto rounded-lg mb-2"/>
+  <img src="/figures/lec03/l03_two_level_sop_nand.svg" class="bg-white p-2 h-48 mx-auto rounded-lg mb-2"/>
   <p class="text-center font-bold">NAND-NAND Implementation</p>
-  <img src="/lect_3_two_level_pos_nor.svg" class="bg-white p-2 h-48 mx-auto rounded-lg"/>
+  <img src="/figures/lec03/l03_two_level_pos_nor.svg" class="bg-white p-2 h-48 mx-auto rounded-lg"/>
   <p class="text-center font-bold">NOR-NOR Implementation</p>
 </div>
 
@@ -153,7 +153,7 @@ $$
 - **Ripple Carry Adder:** Cascaded Full Adders; carry "ripples" through.
 - **Adder/Subtractor:** Uses XOR gates as controlled inverters for 2's complement subtraction ($A + B' + 1$).
 
-<img src="/lect_4_circuit_adder_subtractor.svg" class="h-70 mx-auto bg-white rounded-lg p-4 mt-4" />
+<img src="/figures/lec04/l04_circuit_adder_subtractor.svg" class="h-70 mx-auto bg-white rounded-lg p-4 mt-4" />
 
 ---
 layout: two-cols
@@ -168,7 +168,7 @@ layout: two-cols
 
 :: right ::
 
-<img src="/lect_5_mux_4to1_logic.svg" class="bg-white p-4 h-100 mx-auto rounded-lg" />
+<img src="/figures/lec05/l05_mux_4to1_logic.svg" class="bg-white p-4 h-100 mx-auto rounded-lg" />
 <p class="text-xs text-center mt-2">4-to-1 Multiplexer Logic</p>
 
 ---
@@ -183,4 +183,4 @@ layout: two-cols
 
 :: right ::
 
-<img src="/lect_5_bcd_adder.svg" class="bg-white p-4 h-110 mx-auto rounded-lg mt-4" />
+<img src="/figures/lec05/l05_bcd_adder.svg" class="bg-white p-4 h-110 mx-auto rounded-lg mt-4" />
